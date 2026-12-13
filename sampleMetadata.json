@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Everything Is a Subscription",
+  "slug": "everything-is-a-subscription",
+  "description": "A rant about recurring payments and the disappearance of ownership.",
+  "category": "rants",
+  "publishedAt": "2026-11-29",
+  "readingTime": 1
+ },
+ {
+  "title": "Go and the Art of Concurrency",
+  "slug": "go-and-the-art-of-concurrency",
+  "description": "An introduction to goroutines, channels, and synchronization in Go.",
+  "category": "technology",
+  "publishedAt": "2026-11-25",
+  "readingTime": 2
+ },
+ {
+  "title": "Human God (మడిసి దేవుడు)",
+  "slug": "madisi-devudu",
+  "description": "Gods, miracles, and the extraordinary potential of an ordinary man",
+  "category": "philosophy",
+  "publishedAt": "2026-11-28",
+  "readingTime": 2
+ },
+ {
+  "title": "On Wanting Nothing",
+  "slug": "on-wanting-nothing",
+  "description": "A reflection on desire, attachment, and the pursuit of contentment.",
+  "category": "philosophy",
+  "publishedAt": "2026-11-21",
+  "readingTime": 1
+ },
+ {
+  "title": "The Necessity of Suffering",
+  "slug": "the-necessity-of-suffering",
+  "description": "An examination of suffering and our expectations of existence.",
+  "category": "philosophy",
+  "publishedAt": "2026-11-28",
+  "readingTime": 2
+ }
+]
