@@ -1,26 +1,10 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
 func main() {
+	fmt.Println("This is the server program for the blog.")
 
-	metadata, err := GetMetaData()
+	// start the server.
 
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-	fmt.Println(string(metadata))
-
-}
-
-func generateHTML(slug string) Post {
-	//just okka post ae kavali dheeniki based on the slug. so taking entire Metadata struct into the fucntion is just meh. but we still need something that can be given as slug easily.
-	var result Post
-
-	//open the file system.
-
-	return result
 }

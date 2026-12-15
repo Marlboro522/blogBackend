@@ -11,5 +11,5 @@ type Metadata struct {
 
 type Post struct {
 	Metadata
-	content string
+	Content string `json:"content"`
 }
