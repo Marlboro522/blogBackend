@@ -1,6 +1,7 @@
-package main
+package business
 
 import (
+	"BlogBackend/loggers"
 	"bytes"
 	"encoding/json"
 	"fmt"
@@ -41,6 +42,9 @@ func (p languagePreWrapper) End(code bool) string {
 
 	return "</code></pre>"
 }
+
+var logger = loggers.InitialzeLogger("businessLogger")
+
 func GetMetaData() ([]byte, error) {
 	//eventually, a nicer method would be where this one function alone will pull everything and give the whole metadata.
 	//that way we can just wrap it with the json and get done with it.
@@ -87,6 +91,7 @@ func GetMetaData() ([]byte, error) {
 		fmt.Println(err)
 		return nil, err
 	}
+	logger.Info("Sent Metadata")
 
 	return data, nil
 }
@@ -118,7 +123,11 @@ func GetMetaDataSingle(file os.DirEntry) Metadata {
 	return blogItem
 }
 
-func generateHTML(slug string) ([]byte, error) {
+func GenerateHTML(slug string) ([]byte, error) {
+
+	if len(slug) == 0 {
+		return nil, fmt.Errorf("post not found: %s", slug)
+	}
 	//just okka post ae kavali dheefniki based on the slug. so taking entire Metadata struct into the fucntion is just meh. but we still need something that can be given as slug easily.
 	var result Post
 	var targetFile os.DirEntry
@@ -195,6 +204,7 @@ func generateHTML(slug string) ([]byte, error) {
 		fmt.Println("encoding error", err)
 		return nil, err
 	}
+	logger.Info("Sent Post", "slug", slug)
 
 	return jsonBuf.Bytes(), nil
 }

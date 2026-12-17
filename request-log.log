@@ -1,0 +1,4 @@
+{"time":"2026-12-17T04:32:24.036402-07:00","level":"INFO","msg":"Request Received","method":"GET","path":"/api/posts/madisi-devudu","client_ip":"127.0.0.1:63397","remote_addr":"127.0.0.1:63397","user_agent":"PostmanRuntime/2.21.0","forwarded_for":"100.84.155.19"}
+{"time":"2026-12-17T04:32:24.040921-07:00","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/posts/madisi-devudu","Response Sent:":200,"duration":4726500}
+{"time":"2026-12-17T04:37:50.282301-07:00","level":"INFO","msg":"Request Received","method":"GET","path":"/api/posts/madisi-devudu","client_ip":"127.0.0.1:63414","remote_addr":"127.0.0.1:63414","user_agent":"PostmanRuntime/2.21.0","forwarded_for":"100.84.155.19"}
+{"time":"2026-12-17T04:37:50.285918-07:00","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/posts/madisi-devudu","Response Sent:":200,"duration":3826833}

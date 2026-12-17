@@ -1,4 +1,4 @@
-package main
+package business
 
 type Metadata struct {
 	Title       string `json:"title"`
