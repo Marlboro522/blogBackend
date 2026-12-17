@@ -45,10 +45,11 @@ func (p languagePreWrapper) End(code bool) string {
 
 var logger = loggers.InitialzeLogger("businessLogger")
 
+const path = "/Users/raj/liveServers/data/blogs/"
+
 func GetMetaData() ([]byte, error) {
 	//eventually, a nicer method would be where this one function alone will pull everything and give the whole metadata.
 	//that way we can just wrap it with the json and get done with it.
-	path := "/Users/raj/liveServers/data/blogs/"
 	metadata := make([]Metadata, 0)
 
 	blogFiles, err := os.ReadDir(path)
@@ -72,19 +73,9 @@ func GetMetaData() ([]byte, error) {
 		}
 
 		document := parser.Parse(content)
+		temp := extractMetaData(document.(*ast.Document))
 
-		currentMetadata := document.(*ast.Document).Metadata()
-
-		blogItem := Metadata{
-			Title:       currentMetadata["title"].(string),
-			Slug:        currentMetadata["slug"].(string),
-			Description: currentMetadata["description"].(string),
-			Category:    currentMetadata["category"].(string),
-			PublishedAt: currentMetadata["publishedAt"].(string),
-			ReadingTime: currentMetadata["readingTime"].(int),
-		}
-
-		metadata = append(metadata, blogItem)
+		metadata = append(metadata, temp)
 	}
 	data, err := json.MarshalIndent(metadata, "", " ")
 	if err != nil {
@@ -96,23 +87,11 @@ func GetMetaData() ([]byte, error) {
 	return data, nil
 }
 
-func GetMetaDataSingle(file os.DirEntry) Metadata {
-	path := "/Users/raj/liveServers/data/blogs/"
-	var blogItem Metadata
+func extractMetaData(document *ast.Document) Metadata {
 
-	parser := parser.New(parser.WithExtensions(meta.NewParser()))
+	currentMetadata := document.Metadata()
 
-	content, err := os.ReadFile(filepath.Join(path, file.Name()))
-	if err != nil {
-		fmt.Println("File Reading Error: ", err)
-		return blogItem
-	}
-
-	document := parser.Parse(content)
-
-	currentMetadata := document.(*ast.Document).Metadata()
-
-	blogItem = Metadata{
+	return Metadata{
 		Title:       currentMetadata["title"].(string),
 		Slug:        currentMetadata["slug"].(string),
 		Description: currentMetadata["description"].(string),
@@ -120,43 +99,24 @@ func GetMetaDataSingle(file os.DirEntry) Metadata {
 		PublishedAt: currentMetadata["publishedAt"].(string),
 		ReadingTime: currentMetadata["readingTime"].(int),
 	}
-	return blogItem
 }
 
 func GenerateHTML(slug string) ([]byte, error) {
 
-	if len(slug) == 0 {
-		return nil, fmt.Errorf("post not found: %s", slug)
+	if slug == "" ||
+		slug == "." ||
+		slug == ".." ||
+		strings.ContainsAny(slug, `/\`) {
+		return nil, fmt.Errorf("invalid slug")
 	}
-	//just okka post ae kavali dheefniki based on the slug. so taking entire Metadata struct into the fucntion is just meh. but we still need something that can be given as slug easily.
 	var result Post
-	var targetFile os.DirEntry
 	var buf bytes.Buffer
 	var jsonBuf bytes.Buffer
 
-	//open the blogs.
-	path := "/Users/raj/liveServers/data/blogs/"
+	filename := slug + ".md"
 
-	files, err := os.ReadDir(path)
-	if err != nil {
-		fmt.Println(err)
-		return nil, err
-	}
+	content, err := os.ReadFile(filepath.Join(path, filename))
 
-	//find the name of the file that has filename same as the slug.
-	for _, file := range files {
-		fileName := file.Name()
-		if strings.TrimSuffix(fileName, filepath.Ext(fileName)) != slug {
-			continue
-		}
-		targetFile = file
-		break
-	}
-	if targetFile == nil {
-		return nil, fmt.Errorf("post not found: %s", slug)
-	}
-	//take that target file and get the html out of it.
-	content, err := os.ReadFile(filepath.Join(path, targetFile.Name()))
 	if err != nil {
 		fmt.Println("File Reading Error: ", err)
 		return nil, err
@@ -189,11 +149,12 @@ func GenerateHTML(slug string) ([]byte, error) {
 		),
 	)
 	document := parser.Parse(content)
+	result.Metadata = extractMetaData(document.(*ast.Document))
 	if err := renderer.Render(&buf, content, document); err != nil {
 		fmt.Println("rendering error", err)
 		return nil, err
 	}
-	result.Metadata = GetMetaDataSingle(targetFile)
+
 	result.Content = buf.String()
 
 	encoder := json.NewEncoder(&jsonBuf)
