@@ -36,3 +36,5 @@ go.work.sum
 #log files.
 *.log
 *.zip
+#data files
+*.md

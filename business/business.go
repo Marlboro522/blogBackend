@@ -48,7 +48,7 @@ var logger = loggers.InitialzeLogger("businessLogger")
 func GetMetaData() ([]byte, error) {
 	//eventually, a nicer method would be where this one function alone will pull everything and give the whole metadata.
 	//that way we can just wrap it with the json and get done with it.
-	path := "blogs/"
+	path := "/Users/raj/liveServers/data/blogs/"
 	metadata := make([]Metadata, 0)
 
 	blogFiles, err := os.ReadDir(path)
@@ -97,7 +97,7 @@ func GetMetaData() ([]byte, error) {
 }
 
 func GetMetaDataSingle(file os.DirEntry) Metadata {
-	path := "blogs/"
+	path := "/Users/raj/liveServers/data/blogs/"
 	var blogItem Metadata
 
 	parser := parser.New(parser.WithExtensions(meta.NewParser()))
@@ -135,7 +135,7 @@ func GenerateHTML(slug string) ([]byte, error) {
 	var jsonBuf bytes.Buffer
 
 	//open the blogs.
-	path := "blogs"
+	path := "/Users/raj/liveServers/data/blogs/"
 
 	files, err := os.ReadDir(path)
 	if err != nil {
