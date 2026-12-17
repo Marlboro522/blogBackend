@@ -101,11 +101,16 @@ func RequestLogger(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(modifiedResponse, r)
 
-		requestLog.Info("HTTP request completed",
+		attrs := []any{
 			slog.String("method", r.Method),
 			slog.String("path", r.URL.Path),
-			slog.Int("Response Sent", modifiedResponse.statusCode),
+			slog.Int("response Sent", modifiedResponse.statusCode),
+			slog.Int("response_body_bytes", modifiedResponse.bytesWritten),
 			slog.Duration("duration", time.Since(start)),
+		}
+
+		requestLog.Info("HTTP request completed",
+			attrs...,
 		)
 	})
 }
