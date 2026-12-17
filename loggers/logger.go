@@ -106,7 +106,7 @@ func RequestLogger(next http.Handler) http.Handler {
 			slog.String("path", r.URL.Path),
 			slog.Int("response Sent", modifiedResponse.statusCode),
 			slog.Int("response_body_bytes", modifiedResponse.bytesWritten),
-			slog.Duration("duration", time.Since(start)),
+			slog.Duration("duration", time.Duration(time.Since(start).Milliseconds())),
 		}
 
 		requestLog.Info("HTTP request completed",
